@@ -5,7 +5,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/matiasagado/';
 export const RESUME_URL = '/Resume-Matias-Agado.pdf';
 export const USF_URL = 'https://www.usfca.edu/arts-sciences/programs/undergraduate/computer-science/program-overview';
 
-export const HERO_LINE = 'Forward Deployed Engineer. LLM Evaluator. Builder.';
+export const HERO_LINE = 'AI Native Engineer. LLM Evaluator. Builder.';
 
 export const stack = ['TypeScript', 'React', 'Next.js', 'PostgreSQL', 'Supabase', 'Prisma', 'Python', 'Go', 'Java', 'Docker', 'Git', 'Linux'];
 

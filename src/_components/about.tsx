@@ -29,8 +29,8 @@ export default function About() {
                         </p>
                         <p>
                             Now I&apos;m building Foothold, a platform that helps college students find their clubs and their
-                            people. I also evaluate language models at Handshake AI, testing where they break so researchers
-                            can fix them.
+                            people. It&apos;s live in private beta. I also evaluate language models at Handshake AI, testing
+                            where they break so researchers can fix them.
                         </p>
                     </div>
                 </div>

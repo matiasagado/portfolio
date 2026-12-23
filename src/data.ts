@@ -3,6 +3,7 @@ export const GITHUB_USER = 'matiasagado';
 export const GITHUB_URL = 'https://github.com/matiasagado';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/matiasagado/';
 export const RESUME_URL = '/Resume-Matias-Agado.pdf';
+export const FOOTHOLD_URL = 'https://joinfoothold.app';
 export const USF_URL = 'https://www.usfca.edu/arts-sciences/programs/undergraduate/computer-science/program-overview';
 
 export const HERO_LINE = 'AI Native Engineer. LLM Evaluator. Builder.';

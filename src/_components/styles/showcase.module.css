@@ -98,6 +98,33 @@
     flex: none;
 }
 
+.live {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line2);
+    font: 600 11px var(--inter);
+    letter-spacing: 0;
+    color: #fff;
+}
+
+.visit {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    margin-top: 6px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #fff;
+    font: 600 13.5px var(--inter);
+    color: #0a0a0a;
+}
+
+.visit:hover {
+    background: #dcdce0;
+}
+
 .desc {
     font-size: 14px;
     color: #a9a9b0;

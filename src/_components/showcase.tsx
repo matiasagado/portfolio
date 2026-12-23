@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { FOOTHOLD_URL } from '../data';
 import FootholdMark from './footholdMark';
 import FootholdPhone from './footholdPhone';
 import ShiftGridApp from './shiftGrid';
@@ -11,6 +12,8 @@ type Project = {
     title: ReactNode;
     tone: string;
     glow: string;
+    /** Where the live product is, if people can visit it. */
+    link?: { href: string; label: string; status: string };
     description: string;
     points: string[];
     tech: Tech[];
@@ -42,14 +45,14 @@ const projects: Project[] = [
         title: <span className={styles.fhTitle}><FootholdMark className={styles.fhMark} />Foothold</span>,
         tone: '#6b7bff',
         glow: 'rgba(91,123,255,.38)',
-        description: 'A multi-tenant platform that helps college students discover clubs and events, connect with people who share their interests, and get involved from week one. Each university is its own tenant, with isolation enforced in the database itself.',
+        link: { href: FOOTHOLD_URL, label: 'Visit Foothold', status: 'Private beta' },
+        description: 'One app for everything happening on campus. Students find clubs and events, RSVP, and meet people who like the same things. Clubs use it to run their events and members.',
         points: [
-            'Row-level security on every table, scoped by a school claim stamped into each sign-in token',
-            '22 pgTAP tests proving one school can’t read another’s data',
-            'Passwordless sign-in: a school email places each student in their campus',
-            'Club and people recommendations with pgvector; live dashboard updates over Realtime',
-            'One docker compose command runs the full stack, seeded with three schools',
-            'Engineering handbook, contributor workflow and CI/CD for a university capstone team',
+            'Recommends clubs and people based on each student’s interests',
+            'RSVPs with waitlists, event chats, and check-in at the door',
+            'Tools for club leaders to approve members and run events',
+            'Students sign in with their school email, no password needed',
+            'Each university’s data is kept separate by rules in the database, backed by automated tests',
         ],
         tech: [['Next.js', '#fff'], ['TypeScript', '#3178c6'], ['Supabase', '#3ecf8e'], ['PostgreSQL', '#336791'], ['pgvector', '#8a72ff'], ['Prisma', '#a78bfa'], ['Docker', '#2496ed']],
         visual: (
@@ -122,7 +125,7 @@ export default function Showcase() {
                             style={{ '--tone': p.tone, '--glow': p.glow, top: 90 } as CSSProperties}
                         >
                             <div className={styles.copy}>
-                                <h3 className={styles.name}>{p.title} <small>{n} / {total}</small></h3>
+                                <h3 className={styles.name}>{p.title} {p.link && <span className={styles.live}>{p.link.status}</span>} <small>{n} / {total}</small></h3>
                                 <p className={styles.desc}>{p.description}</p>
                                 <ul className={styles.points}>
                                     {p.points.map((pt) => <li key={pt}>{pt}</li>)}
@@ -132,6 +135,11 @@ export default function Showcase() {
                                         <li key={name}><i style={{ background: color }} aria-hidden="true" />{name}</li>
                                     ))}
                                 </ul>
+                                {p.link && (
+                                    <a className={styles.visit} href={p.link.href} target={p.link.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                                        {p.link.label} <span aria-hidden="true">↗</span>
+                                    </a>
+                                )}
                             </div>
                             <div className={styles.stage}>{p.visual}</div>
                         </article>

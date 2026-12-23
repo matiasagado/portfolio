@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EMAIL, GITHUB_URL, GITHUB_USER, LINKEDIN_URL, RESUME_URL, USF_URL, stack } from '../data';
+import { FOOTHOLD_URL, EMAIL, GITHUB_URL, GITHUB_USER, LINKEDIN_URL, RESUME_URL, USF_URL, stack } from '../data';
 import { useSfTime } from '../lib/useSfTime';
 import { useGithub } from '../lib/useGithub';
 import contributions from '../contributions.json';
@@ -186,8 +186,8 @@ function Github() {
 
 function FoundedFoothold() {
     return (
-        <a href="#work" className={`card ${styles.r2} ${styles.foothold}`}>
-            <p className="cap">Currently building</p>
+        <a href={FOOTHOLD_URL} target={FOOTHOLD_URL.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={`card ${styles.r2} ${styles.foothold}`}>
+            <p className="cap">Now in private beta <span aria-hidden="true">↗</span></p>
             <p className={styles.fhTitle}>
                 Founder of{' '}
                 <span className={styles.fhWord}><FootholdMark className={styles.fhMark} /><span className={styles.fhGrad}>Foothold</span></span>
